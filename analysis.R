@@ -62,7 +62,7 @@ plot_data$month <- factor(plot_data$month, levels = names(months))
 
 save_boxplot <- function(metric, label, title) {
   chart <- ggplot(plot_data, aes(x = month, y = .data[[metric]], fill = month)) +
-    geom_boxplot(outlier.shape = NA, width = 0.52) +
+    geom_boxplot(outliers = FALSE, width = 0.52) +
     scale_fill_manual(values = c("January" = "#476C8E", "February" = "#197E75")) +
     labs(
       title = title,
